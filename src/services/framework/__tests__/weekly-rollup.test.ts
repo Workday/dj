@@ -173,6 +173,7 @@ describe('Weekly rollup grain', () => {
           columns: Array<{
             name: string;
             data_type?: string;
+            tests?: string[];
             meta: {
               type?: string;
               dimension?: { label?: string; time_intervals?: string[] };
@@ -188,6 +189,7 @@ describe('Weekly rollup grain', () => {
 
       const weeklyCol = colMap.get('portal_partition_weekly')!;
       expect(weeklyCol.data_type).toBe('date');
+      expect(weeklyCol.tests).toEqual(['not_null']);
       expect(weeklyCol.meta.type).toBe('dim');
       expect(weeklyCol.meta.dimension?.label).toBe('Portal Partition Weekly');
 
@@ -358,6 +360,45 @@ describe('Weekly rollup grain', () => {
       expect(sql).toContain(
         '_ext_event_date_filter("portal_partition_weekly", data_type="date", interval="week")',
       );
+    });
+
+    test('weekly mart_select_model binds datetime dimension.sql to portal_partition_weekly and hides portal_partition_weekly', () => {
+      const dj = createTestDJ();
+      const project = createWeeklyUpstreamProject();
+      const modelJson: FrameworkModel = {
+        type: 'mart_select_model',
+        group: 'sales',
+        topic: 'orders',
+        name: 'weekly_mart',
+        from: { model: 'int__sales__orders__weekly' },
+        select: [
+          { model: 'int__sales__orders__weekly', type: 'all_from_model' },
+        ],
+      };
+
+      const { yml } = frameworkGenerateModelOutput({
+        dj,
+        modelJson,
+        project,
+      });
+
+      const parsedYml = yamlParse(yml) as {
+        models: Array<{
+          columns: Array<{
+            name: string;
+            meta: { dimension?: { sql?: string; hidden?: boolean } };
+          }>;
+        }>;
+      };
+      const colMap = new Map(
+        parsedYml.models[0].columns.map((c) => [c.name, c]),
+      );
+      expect(colMap.get('datetime')?.meta.dimension?.sql).toBe(
+        'portal_partition_weekly',
+      );
+      expect(
+        colMap.get('portal_partition_weekly')?.meta.dimension?.hidden,
+      ).toBe(true);
     });
   });
 

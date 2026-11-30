@@ -2761,6 +2761,7 @@ export function frameworkModelProperties({
       if (isIncrementalModel) {
         switch (column.name) {
           case PARTITION_MONTHLY:
+          case PARTITION_WEEKLY:
           case PARTITION_DAILY:
           case PARTITION_HOURLY: {
             const dataTests = column.tests ?? [];
@@ -2802,6 +2803,7 @@ export function frameworkModelProperties({
           const partitionedColumn =
             columns.find((c) => c.name === PARTITION_HOURLY) ||
             columns.find((c) => c.name === PARTITION_DAILY) ||
+            columns.find((c) => c.name === PARTITION_WEEKLY) ||
             columns.find((c) => c.name === PARTITION_MONTHLY);
           if (partitionedColumn) {
             dimension.sql = partitionedColumn.name;
