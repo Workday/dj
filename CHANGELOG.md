@@ -1,5 +1,6 @@
 # Change Log
 
+<<<<<<< HEAD
 ## 2.6.1
 
 ### Generated runtime files
@@ -234,6 +235,13 @@ Bring Python-based transformations into DJ as first-class models — with full l
 - **YAML reserved tokens round-trip safely.** Values like `OFF`, `ON`, `YES`, `NO` (and lowercase variants) are now quoted on emit and tolerated on load, so `time_intervals: OFF` no longer turns into `false` in the manifest and crashes sync. Per-column meta failures also name the offending column.
 - **Sync errors surface the real cause.** SQL/YML generation failures now show the underlying message instead of always pointing at `expr` syntax.
 - **Removed the empty Column Lineage panel.** Column lineage lives in the Data Explorer's Column view; `DJ: Column Lineage` opens it as before.
+=======
+## 2.6.2
+
+### ETL weight
+
+- **`meta.etl.weight` on sources and models** — optional ETL size hint (`small`, `medium`, or `large`). On sources it sits on the existing `meta.etl` block (schema or table level). On models it is `meta.etl.weight`. Invalid values fail schema validation. The value is copied into the generated YAML `meta` block and does not change SQL.
+>>>>>>> fda2a01 (Model Weight)
 
 ## 1.7.1
 

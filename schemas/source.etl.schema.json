@@ -36,7 +36,8 @@
         "type": {
           "default": "The type of ETL trigger used for models downstream of this source (default is event_count)",
           "const": "event_count"
-        }
+        },
+        "weight": { "$ref": "etl.weight.schema.json" }
       }
     },
     {
@@ -55,7 +56,8 @@
         "type": {
           "default": "The type of ETL trigger used for models downstream of this source (default is event_count)",
           "const": "run_schedule"
-        }
+        },
+        "weight": { "$ref": "etl.weight.schema.json" }
       }
     }
   ]

@@ -54,6 +54,7 @@ export type SchemaModelTags = (
     }
 )[];
 /**
+<<<<<<< HEAD
  * Config fragments (`*.fragment.json` with `kind: "config"`) applied to this model, in order. Values set on the model itself take precedence; a later fragment overrides an earlier one; `tags` are combined and `meta` is merged key by key.
  *
  * @minItems 1
@@ -76,6 +77,11 @@ export type SchemaModelDependsOn = [SchemaModelRef, ...SchemaModelRef[]];
  * Validate model ids
  */
 export type SchemaModelRef = string;
+=======
+ * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
+ */
+export type SchemaEtlWeight = 'small' | 'medium' | 'large';
+>>>>>>> fda2a01 (Model Weight)
 /**
  * Validate model group by
  */
@@ -849,9 +855,15 @@ export interface SchemaLightdashMetric {
     | 'sum';
 }
 /**
- * Validates schema for model-level meta. Accepts free-form custom keys (e.g. owner, owner_slack, upstream_process, freshness_sla) authored on the model root. The framework reserves two categories of keys: (1) POPULATED-RESERVED keys (metrics, portal_partition_columns, local_tags, case_sensitive, and any key spread from lightdash.table such as label / group_label / sql_filter / required_filters) are written by the framework from structured sibling fields (lightdash, tags) and will silently overwrite a user-authored value of the same name at YAML emit time -- move the value to its canonical sibling field (lightdash.*, tags) instead. Collisions are also surfaced as Warning-severity diagnostics in the Problems tab. No automatic inheritance between models; each model declares its own meta.
+ * Validates schema for model-level meta. Accepts free-form custom keys (e.g. owner, owner_slack, upstream_process, freshness_sla) authored on the model root. The typed key `etl.weight` (`small`, `medium`, or `large`) is an optional ETL size hint. The framework reserves two categories of keys: (1) POPULATED-RESERVED keys (metrics, portal_partition_columns, local_tags, case_sensitive, and any key spread from lightdash.table such as label / group_label / sql_filter / required_filters) are written by the framework from structured sibling fields (lightdash, tags) and will silently overwrite a user-authored value of the same name at YAML emit time -- move the value to its canonical sibling field (lightdash.*, tags) instead. Collisions are also surfaced as Warning-severity diagnostics in the Problems tab. No automatic inheritance between models; each model declares its own meta.
  */
 export interface SchemaModelMeta {
+  /**
+   * ETL hints for this model. Weight is a scheduling hint and does not change generated SQL.
+   */
+  etl?: {
+    weight?: SchemaEtlWeight;
+  };
   [k: string]: unknown | undefined;
 }
 /**
