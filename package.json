@@ -10,11 +10,7 @@
     "type": "git",
     "url": "https://github.com/Workday/dj.git"
   },
-<<<<<<< HEAD
-  "version": "2.6.1",
-=======
   "version": "2.6.2",
->>>>>>> fda2a01 (Model Weight)
   "workspaces": [
     "web"
   ],

@@ -54,7 +54,10 @@ export type SchemaModelTags = (
     }
 )[];
 /**
-<<<<<<< HEAD
+ * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
+ */
+export type SchemaEtlWeight = 'small' | 'medium' | 'large';
+/**
  * Config fragments (`*.fragment.json` with `kind: "config"`) applied to this model, in order. Values set on the model itself take precedence; a later fragment overrides an earlier one; `tags` are combined and `meta` is merged key by key.
  *
  * @minItems 1
@@ -77,11 +80,6 @@ export type SchemaModelDependsOn = [SchemaModelRef, ...SchemaModelRef[]];
  * Validate model ids
  */
 export type SchemaModelRef = string;
-=======
- * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
- */
-export type SchemaEtlWeight = 'small' | 'medium' | 'large';
->>>>>>> fda2a01 (Model Weight)
 /**
  * Validate model group by
  */

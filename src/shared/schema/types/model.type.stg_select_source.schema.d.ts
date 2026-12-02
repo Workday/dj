@@ -32,7 +32,10 @@ export type SchemaModelTags = (
     }
 )[];
 /**
-<<<<<<< HEAD
+ * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
+ */
+export type SchemaEtlWeight = 'small' | 'medium' | 'large';
+/**
  * Config fragments (`*.fragment.json` with `kind: "config"`) applied to this model, in order. Values set on the model itself take precedence; a later fragment overrides an earlier one; `tags` are combined and `meta` is merged key by key.
  *
  * @minItems 1
@@ -57,13 +60,6 @@ export type SchemaModelDependsOn = [SchemaModelRef, ...SchemaModelRef[]];
 export type SchemaModelRef = string;
 /**
  * Materialization Configuration. The incremental object form accepts `format` (delta_lake | hive | iceberg), `partitions`, `strategy`, `database`, and the physical-layout tuning fields `bucket` and `sorted_by`. DJ translates `bucket` / `sorted_by` into the correct Trino table properties per format: Iceberg emits bucket transforms inside `partitioning` plus a standalone `sorted_by`; Hive / Glue emits `bucketed_by` + `bucket_count` + `sorted_by`; Delta Lake supports neither and DJ flags it.
-=======
- * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
- */
-export type SchemaEtlWeight = 'small' | 'medium' | 'large';
-/**
- * Materialization Configuration
->>>>>>> fda2a01 (Model Weight)
  */
 export type SchemaModelMaterialization =
   | 'incremental'
