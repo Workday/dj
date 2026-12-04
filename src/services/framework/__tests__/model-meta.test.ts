@@ -153,13 +153,15 @@ describe('model meta — schema validation', () => {
     ).toBe(true);
   });
 
-  test('rejects unknown keys under meta.etl', () => {
+  test('accepts other keys under meta.etl alongside a valid weight', () => {
     const ajv = buildAjv();
     const metaValidator = ajv.getSchema('model.meta.schema.json');
     expect(metaValidator).toBeDefined();
-    expect(metaValidator!({ etl: { weight: 'small', active: true } })).toBe(
-      false,
-    );
+    const valid = metaValidator!({
+      etl: { weight: 'small', active: true, note: 'custom' },
+    });
+    expect(metaValidator!.errors ?? []).toEqual([]);
+    expect(valid).toBe(true);
   });
 });
 
@@ -205,7 +207,7 @@ describe('model meta — YAML emission', () => {
       name: 'mart_aws_cur',
       meta: {
         owner: 'finops-team',
-        etl: { weight: 'medium' },
+        etl: { weight: 'medium', note: 'custom' },
       },
       select: ['col_a'],
       from: { model: 'model_a' },
@@ -218,7 +220,7 @@ describe('model meta — YAML emission', () => {
     });
 
     const meta = extractModelMeta(yml);
-    expect(meta.etl).toEqual({ weight: 'medium' });
+    expect(meta.etl).toEqual({ weight: 'medium', note: 'custom' });
     expect(meta.owner).toBe('finops-team');
   });
 

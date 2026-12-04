@@ -76,7 +76,7 @@ Sources can include ETL metadata in the `meta` field (at either schema or table 
 
 #### ETL Weight
 
-`meta.etl.weight` is an optional size hint: `"small"`, `"medium"`, or `"large"`. Set it on source `meta.etl` (schema or table level) and on model `meta.etl`. The value is copied into the generated YAML `meta` block and does not change SQL.
+`meta.etl.weight` is an optional size hint: `"small"`, `"medium"`, or `"large"`. Set it on source `meta.etl` (schema or table level) and on model `meta.etl`. On models, other keys under `meta.etl` are allowed and copied through. The value is copied into the generated YAML `meta` block and does not change SQL.
 
 ### Source Partitions
 

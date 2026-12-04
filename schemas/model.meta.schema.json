@@ -7,9 +7,9 @@
   "additionalProperties": true,
   "properties": {
     "etl": {
-      "description": "ETL hints for this model. Weight is a scheduling hint and does not change generated SQL.",
+      "description": "ETL hints for this model. `weight` is a scheduling hint (`small`, `medium`, or `large`) and does not change generated SQL. Other keys are allowed and copied through.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "properties": {
         "weight": { "$ref": "etl.weight.schema.json" }
       }

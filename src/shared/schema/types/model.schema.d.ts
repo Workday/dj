@@ -1001,10 +1001,11 @@ export interface SchemaModelTypeStgSelectSource {
  */
 export interface SchemaModelMeta {
   /**
-   * ETL hints for this model. Weight is a scheduling hint and does not change generated SQL.
+   * ETL hints for this model. `weight` is a scheduling hint (`small`, `medium`, or `large`) and does not change generated SQL. Other keys are allowed and copied through.
    */
   etl?: {
     weight?: SchemaEtlWeight;
+    [k: string]: unknown | undefined;
   };
   [k: string]: unknown | undefined;
 }

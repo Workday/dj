@@ -4,7 +4,7 @@
 
 ### ETL weight
 
-- **`meta.etl.weight` on sources and models** — optional ETL size hint (`small`, `medium`, or `large`). On sources it sits on the existing `meta.etl` block (schema or table level). On models it is `meta.etl.weight`. Invalid values fail schema validation. The value is copied into the generated YAML `meta` block and does not change SQL.
+- **`meta.etl.weight` on sources and models** — optional ETL size hint (`small`, `medium`, or `large`). On sources it sits on the existing `meta.etl` block (schema or table level). On models, `weight` is validated the same way and any other keys under `meta.etl` are kept. Invalid weights fail schema validation. The value is copied into the generated YAML `meta` block and does not change SQL.
 
 ## 2.6.1
 
