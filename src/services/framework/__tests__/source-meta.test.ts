@@ -179,3 +179,99 @@ describe('source meta — free-form custom keys', () => {
     });
   });
 });
+
+describe('source meta — etl.weight', () => {
+  test.each(['small', 'medium', 'large'] as const)(
+    'accepts meta.etl.weight %s at the source and table level',
+    (weight) => {
+      const validate = buildSourceValidator();
+
+      const sourceJson: FrameworkSource = {
+        ...baseSourceJson,
+        meta: {
+          etl: {
+            active: true,
+            backfill_start: '2024-01-01',
+            weight,
+          },
+        },
+        tables: [
+          {
+            ...baseSourceJson.tables[0],
+            meta: {
+              ...baseSourceJson.tables[0].meta,
+              etl: {
+                active: true,
+                type: 'run_schedule',
+                weight,
+              },
+            },
+          },
+        ],
+      };
+
+      const valid = validate(sourceJson);
+      expect(validate.errors ?? []).toEqual([]);
+      expect(valid).toBe(true);
+    },
+  );
+
+  test('rejects a weight outside small, medium, and large', () => {
+    const validate = buildSourceValidator();
+
+    const sourceJson = {
+      ...baseSourceJson,
+      meta: {
+        etl: {
+          active: true,
+          backfill_start: '2024-01-01',
+          weight: 'huge',
+        },
+      },
+    };
+
+    expect(validate(sourceJson)).toBe(false);
+    expect(
+      validate.errors?.some((error) => error.instancePath.endsWith('/weight')),
+    ).toBe(true);
+  });
+
+  test('round-trips meta.etl.weight into the generated YAML', () => {
+    const sourceJson: FrameworkSource = {
+      ...baseSourceJson,
+      meta: {
+        etl: {
+          active: true,
+          backfill_start: '2024-01-01',
+          weight: 'large',
+        },
+      },
+      tables: [
+        {
+          ...baseSourceJson.tables[0],
+          meta: {
+            ...baseSourceJson.tables[0].meta,
+            etl: {
+              active: true,
+              type: 'run_schedule',
+              weight: 'small',
+            },
+          },
+        },
+      ],
+    };
+
+    const { yml } = frameworkGenerateSourceOutput({ project, sourceJson });
+    const parsed = yamlParse(yml) as {
+      sources: Array<{
+        meta?: { etl?: { weight?: string } };
+        tables: Array<{ name: string; meta?: { etl?: { weight?: string } } }>;
+      }>;
+    };
+
+    const [source] = parsed.sources;
+    expect(source.meta?.etl?.weight).toBe('large');
+    const table = source.tables.find((t) => t.name === 'raw_orders');
+    expect(table?.meta?.etl?.weight).toBe('small');
+  });
+});

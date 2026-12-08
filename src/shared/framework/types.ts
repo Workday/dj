@@ -997,6 +997,7 @@ export type FrameworkSourceMeta = {
     lookback_days?: number;
     sql_event_date_updated_timestamps?: string;
     sql_retry?: string;
+    weight?: 'small' | 'medium' | 'large';
   };
   event_datetime?: {
     data_type?: FrameworkDataType;

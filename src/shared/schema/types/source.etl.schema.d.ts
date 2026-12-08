@@ -35,6 +35,7 @@ export type SchemaSourceEtl =
        */
       sql_retry?: string;
       type?: 'event_count';
+      weight?: SchemaEtlWeight;
     }
   | {
       /**
@@ -46,4 +47,9 @@ export type SchemaSourceEtl =
        */
       sql_retry?: string;
       type?: 'run_schedule';
+      weight?: SchemaEtlWeight;
     };
+/**
+ * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
+ */
+export type SchemaEtlWeight = 'small' | 'medium' | 'large';

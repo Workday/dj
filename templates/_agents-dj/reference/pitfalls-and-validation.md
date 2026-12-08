@@ -63,6 +63,7 @@ When adding a new source:
 - `agg`: must be one of `"sum"`, `"count"`, `"min"`, `"max"`, `"hll"`, `"tdigest"`
 - `interval`: must be one of `"hour"`, `"day"`, `"week"`, `"month"`, `"year"` on models/CTEs (`"day"` or `"month"` on sources)
 - Join `type`: must be one of `"left"`, `"inner"`, `"right"`, `"full"`, `"cross"`
+- `meta.etl.weight`: must be one of `"small"`, `"medium"`, `"large"` (sources and models)
 
 ---
 
@@ -89,6 +90,7 @@ The authoritative JSON Schemas for all model and source types live in the `.dj/s
 | `source.schema.json`                        | Top-level source validator                                      |
 | `source.table.schema.json`                  | Source table structure                                          |
 | `source.etl.schema.json`                    | ETL scheduling configuration                                    |
+| `etl.weight.schema.json`                    | ETL weight (`small`, `medium`, `large`) for sources and models |
 | `source.partition.schema.json`              | Partition filter configuration                                  |
 | `source.partition_date.schema.json`         | Partition date configuration                                    |
 | `model.select.col.schema.json`              | Column selection options                                        |
