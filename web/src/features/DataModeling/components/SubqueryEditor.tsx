@@ -8,7 +8,8 @@ import { Button, InputText } from '@web/elements';
 import { SelectMulti } from '@web/elements/SelectMulti';
 import { SelectSingle } from '@web/elements/SelectSingle';
 import type { CteState } from '@web/stores/useModelStore';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useSubqueryFromColumns } from '../hooks/useSubqueryFromColumns';
 

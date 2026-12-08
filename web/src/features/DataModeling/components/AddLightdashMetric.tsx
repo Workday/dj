@@ -8,7 +8,8 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import { Button, Checkbox, InputText, SelectSingle } from '@web/elements';
 import type { LightdashMetricWithId } from '@web/stores/useModelStore';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface AddLightdashMetricProps {
   isOpen: boolean;

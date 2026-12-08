@@ -1,7 +1,7 @@
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import LineageIcon from '@web/assets/icons/lineage.svg?react';
 import { Button, Checkbox, Tooltip } from '@web/elements';
-import React from 'react';
+import type React from 'react';
 
 import DataTypeBadge from './DataTypeBadge';
 

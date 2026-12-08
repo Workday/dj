@@ -43,7 +43,8 @@ import {
   useReactFlow,
   useStore,
 } from '@xyflow/react';
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 import { ACTION_SPECS } from '../DataModeling/actionRegistry';

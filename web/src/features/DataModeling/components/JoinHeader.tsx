@@ -2,7 +2,7 @@ import { CircleStackIcon, TrashIcon } from '@heroicons/react/24/outline';
 import DataSearchIcon from '@web/assets/icons/data-search.svg?react';
 import { Button, InputText, Tooltip } from '@web/elements';
 import { SelectSingle } from '@web/elements/SelectSingle';
-import React from 'react';
+import type React from 'react';
 
 import type { AvailableModel } from '../nodes/SelectNode';
 import ErrorMessage from './ErrorMessage';

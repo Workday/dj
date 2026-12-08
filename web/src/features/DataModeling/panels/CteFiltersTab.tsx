@@ -6,7 +6,8 @@ import type {
 } from '@shared/schema/types/model.schema';
 import { Button } from '@web/elements';
 import { type CteState, useModelStore } from '@web/stores/useModelStore';
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 
 import { GroupByEditor } from '../components/GroupByEditor';
 import { HavingEditor } from '../components/HavingEditor';

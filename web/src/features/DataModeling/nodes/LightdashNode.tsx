@@ -3,7 +3,8 @@ import { Button, Checkbox, Tooltip } from '@web/elements';
 import { useModelStore } from '@web/stores/useModelStore';
 import type { NodeProps } from '@xyflow/react';
 import { Handle, Position } from '@xyflow/react';
-import React, { useCallback, useMemo } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { LightdashMetrics } from '../components/LightdashMetrics';
 import { LightdashMetricsIncludeExclude } from '../components/LightdashMetricsIncludeExclude';

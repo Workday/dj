@@ -2,7 +2,8 @@ import { useApp } from '@web/context';
 import { Button, SelectSingle } from '@web/elements';
 import type { SchemaSelect } from '@web/stores/useModelStore';
 import { useModelStore } from '@web/stores/useModelStore';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { SelectionType } from '../types';
 import { upsertFragmentSelect } from '../utils/fragmentSelection';

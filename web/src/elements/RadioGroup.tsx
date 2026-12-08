@@ -1,5 +1,5 @@
 import { makeClassName } from '@web';
-import React from 'react';
+import type React from 'react';
 
 export interface RadioOption {
   value: string;

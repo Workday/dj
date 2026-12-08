@@ -1,6 +1,7 @@
 import type { SchemaModelGroupBy } from '@shared/schema/types/model.schema';
 import { Checkbox, EditableList, TagInput } from '@web/elements';
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 
 interface GroupByEditorProps {
   value: SchemaModelGroupBy | null | undefined;
