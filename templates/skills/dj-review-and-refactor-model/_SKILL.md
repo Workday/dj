@@ -147,7 +147,7 @@ Anything else (a question, a half-answer, a model-name reference, a single bare 
 
 ## Gotchas
 
-- **`from.rollup` shape.** `interval` is exactly one of `hour` / `day` / `month` / `year` -- not `weekly`, not `quarterly`, not `daily`. The interval is implicit from the upstream model's column with `interval`; there is **no `datetime_expr` field**.
+- **`from.rollup` shape.** `interval` is exactly one of `hour` / `day` / `week` / `month` / `year` -- not `weekly`, not `quarterly`, not `daily`. The interval is implicit from the upstream model's column with `interval`; there is **no `datetime_expr` field**.
 - **`exclude_framework_artifacts` is mutually exclusive with `from.rollup` at the same scope** (model OR CTE). The validator already errors on this combo. R4 must skip a finding when `from.rollup` is present at the same scope.
 - **Legacy + new materialization keys can't coexist.** When converting to the structured `materialization` form (R1), **remove** the top-level `materialized`, `incremental_strategy`, and `partitioned_by` keys in the same edit. When both are present, `materialization` takes precedence at runtime, but the legacy keys become dead weight that drift over time.
 - **`lightdash.metrics` / `lightdash.metrics_merge` are not valid on a CTE-level `select`.** `validateCtes` rejects them. When R2 fires inside a `ctes[]` entry, only `lightdash.dimension` and `lightdash.case_sensitive` are allowed -- if the legacy `meta` block carries `metrics` / `metrics_merge`, surface it as a Needs-your-decision item asking the user to move them to the consumer's main `select` instead.
