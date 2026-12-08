@@ -288,7 +288,7 @@ If `exclude_date_filter: true` is also set at the same scope, the After is `"exc
 
 **Edge cases:**
 
-- **`interval` values are exactly `hour` / `day` / `month` / `year`.** Not `weekly`, not `quarterly`. There is no `datetime_expr` field -- the upstream's `datetime` column with an `interval` drives the rollup.
+- **`interval` values are exactly `hour` / `day` / `week` / `month` / `year`.** Not `weekly`, not `quarterly`. There is no `datetime_expr` field -- the upstream's `datetime` column with an `interval` drives the rollup.
 - **`exclude_datetime` / `exclude_framework_artifacts` are mutually exclusive with `from.rollup` at the same scope.** If the rollup model has either, the conversion errors at validation -- surface this in the Why-decide note.
 - **Joins.** If the rollup is consumed alongside joins, suggest `int_join_models` instead of `int_select_model`. Either type accepts `from.rollup`.
 - See `model.from.rollup.schema.json` and `.agents/dj/reference/model-types.md` (Advanced) for the full shape.
