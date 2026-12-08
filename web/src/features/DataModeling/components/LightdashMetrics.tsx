@@ -2,7 +2,8 @@ import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 import type { SchemaModelLightdash } from '@shared/schema/types/model.schema';
 import { Button, Tooltip } from '@web/elements';
 import type { LightdashMetricWithId } from '@web/stores/useModelStore';
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 
 import { AddLightdashMetric } from './AddLightdashMetric';
 

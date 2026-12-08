@@ -19,13 +19,8 @@ import {
   Tooltip,
 } from '@web/elements';
 import { type CteState, useModelStore } from '@web/stores/useModelStore';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { AddColumnBasic } from '../components/AddColumnBasic';
@@ -101,6 +96,7 @@ const AGG_OPTIONS = [
 const INTERVAL_OPTIONS = [
   { label: 'day', value: 'day' },
   { label: 'hour', value: 'hour' },
+  { label: 'week', value: 'week' },
   { label: 'month', value: 'month' },
   { label: 'year', value: 'year' },
 ];

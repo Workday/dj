@@ -247,7 +247,7 @@ Rollups have **no `select` in the JSON** -- the framework synthesizes the select
 
 **Caveats that make this "Needs review":**
 
-- The rollup machinery wraps `fct` columns with their suffix-agg (e.g. `revenue_sum` → `sum(revenue_sum) as revenue_sum`) and rewrites `datetime` with `date_trunc(<interval>, datetime)`. Ask the user to verify the generated SQL diff after sync -- the framework's auto-wrap should still kick in for CTE rollups, but the synthesized `select` is now visible (not hidden inside an `int_rollup_model`).
+- The rollup machinery wraps `fct` columns with their suffix-agg (e.g. `revenue_sum` → `sum(revenue_sum) as revenue_sum`) and rewrites `datetime` for the target grain (`date_trunc(<interval>, datetime)`, or month-clipped `greatest(<week_start>(datetime), date_trunc('month', datetime))` + synthesized `portal_partition_weekly` when `interval` is `"week"`). Ask the user to verify the generated SQL diff after sync -- the framework's auto-wrap should still kick in for CTE rollups, but the synthesized `select` is now visible (not hidden inside an `int_rollup_model`).
 - `exclude_datetime` and `exclude_framework_artifacts: "all" | "columns"` are **mutually exclusive** with `from.rollup` at the same scope. The validator errors when both are set.
 - A rollup CTE whose source is a sibling CTE that itself excludes datetime is rejected -- the upstream must produce a datetime column for the rollup to truncate.
 

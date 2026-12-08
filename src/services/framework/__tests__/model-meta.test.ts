@@ -128,6 +128,41 @@ describe('model meta — schema validation', () => {
       });
     }
   });
+
+  test.each(['small', 'medium', 'large'] as const)(
+    'accepts meta.etl.weight %s',
+    (weight) => {
+      const ajv = buildAjv();
+      const metaValidator = ajv.getSchema('model.meta.schema.json');
+      expect(metaValidator).toBeDefined();
+      const valid = metaValidator!({ etl: { weight } });
+      expect(metaValidator!.errors ?? []).toEqual([]);
+      expect(valid).toBe(true);
+    },
+  );
+
+  test('rejects a weight outside small, medium, and large', () => {
+    const ajv = buildAjv();
+    const metaValidator = ajv.getSchema('model.meta.schema.json');
+    expect(metaValidator).toBeDefined();
+    expect(metaValidator!({ etl: { weight: 'huge' } })).toBe(false);
+    expect(
+      metaValidator!.errors?.some((error) =>
+        error.instancePath.endsWith('/weight'),
+      ),
+    ).toBe(true);
+  });
+
+  test('accepts other keys under meta.etl alongside a valid weight', () => {
+    const ajv = buildAjv();
+    const metaValidator = ajv.getSchema('model.meta.schema.json');
+    expect(metaValidator).toBeDefined();
+    const valid = metaValidator!({
+      etl: { weight: 'small', active: true, note: 'custom' },
+    });
+    expect(metaValidator!.errors ?? []).toEqual([]);
+    expect(valid).toBe(true);
+  });
 });
 
 describe('model meta — YAML emission', () => {
@@ -161,6 +196,32 @@ describe('model meta — YAML emission', () => {
       freshness_sla: 'daily by 06:00 UTC',
       upstream_process: 'load_cur_billing',
     });
+  });
+
+  test('meta.etl.weight round-trips into YAML', () => {
+    const project = createTestProject();
+    const modelJson: FrameworkModel = {
+      type: 'mart_select_model',
+      group: 'finops',
+      topic: 'aws_cur',
+      name: 'mart_aws_cur',
+      meta: {
+        owner: 'finops-team',
+        etl: { weight: 'medium', note: 'custom' },
+      },
+      select: ['col_a'],
+      from: { model: 'model_a' },
+    };
+
+    const { yml } = frameworkGenerateModelOutput({
+      dj: createTestDJ(),
+      modelJson,
+      project,
+    });
+
+    const meta = extractModelMeta(yml);
+    expect(meta.etl).toEqual({ weight: 'medium', note: 'custom' });
+    expect(meta.owner).toBe('finops-team');
   });
 
   test('framework-computed model keys (metrics / local_tags) silently win over same-named free-form keys', () => {

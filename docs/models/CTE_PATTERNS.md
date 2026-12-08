@@ -220,9 +220,10 @@ silently drop these columns:
   as a bare passthrough (no `date_trunc`) unless the CTE explicitly sets
   `{ "name": "datetime", "interval": "..." }`.
 - **Interval-driven exclusions:** A CTE `datetime` interval of `day` drops
-  `portal_partition_hourly`; `month` drops `_hourly` and `_daily`; `year`
-  drops all three partitions. The effective interval defaults to the
-  upstream column's own interval when the CTE does not override it.
+  `portal_partition_hourly`; `week` drops `_hourly` and `_daily`; `month`
+  drops `_hourly`, `_daily`, and `_weekly`; `year` drops all four
+  partitions. The effective interval defaults to the upstream column's own
+  interval when the CTE does not override it.
 - **`portal_source_count`:** Injected when the CTE does not already declare
   it. If the CTE has a `group_by`, the injected column is aggregated with
   `count` (producing `portal_source_count` via the suffix-collision rule);
@@ -330,13 +331,16 @@ a multi-step pipeline needs the rollup.
 
 What the framework does for rollup CTEs:
 
-- **`datetime` is rewritten** to `date_trunc('<interval>', datetime)` and
+- **`datetime` is rewritten** to `date_trunc('<interval>', datetime)` (or
+  month-clipped `greatest(<week_start>(datetime), date_trunc('month', datetime))`
+  for `week`, alongside a synthesized `portal_partition_weekly` column) and
   registered with the new interval. Downstream consumers (other CTEs,
   `all_from_cte` on the main model) see the rolled-up grain.
 - **Finer-grain `portal_partition_*` columns are dropped** —
-  `rollup: { "interval": "month" }` removes `portal_partition_daily` and
-  `portal_partition_hourly`; `year` removes all three. Coarser partitions
-  stay so the materialized table's `partitioned_by` still resolves.
+  `rollup: { "interval": "week" }` removes `portal_partition_daily` and
+  `portal_partition_hourly`; `month` also removes `portal_partition_weekly`;
+  `year` removes all four. Coarser partitions stay so the materialized
+  table's `partitioned_by` still resolves.
 - **Fct columns are wrapped with their suffix-agg** — a `revenue_sum`
   reference becomes `sum(revenue_sum) as revenue_sum` automatically. Use the
   same name conventions as model-level rollup (`_sum`, `_count`, `_min`,

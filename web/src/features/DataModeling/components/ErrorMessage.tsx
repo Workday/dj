@@ -1,5 +1,5 @@
 import { ExclamationCircleIcon } from '@heroicons/react/24/outline';
-import React from 'react';
+import type React from 'react';
 
 const ERROR_MESSAGES = {
   model_name: 'A model must be selected before you can continue.',

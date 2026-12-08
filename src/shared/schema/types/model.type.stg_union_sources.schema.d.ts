@@ -32,6 +32,10 @@ export type SchemaModelTags = (
     }
 )[];
 /**
+ * Relative ETL processing weight. A scheduling and resource-allocation hint copied into generated YAML meta. It does not change generated SQL.
+ */
+export type SchemaEtlWeight = 'small' | 'medium' | 'large';
+/**
  * Config fragments (`*.fragment.json` with `kind: "config"`) applied to this model, in order. Values set on the model itself take precedence; a later fragment overrides an earlier one; `tags` are combined and `meta` is merged key by key.
  *
  * @minItems 1
@@ -171,18 +175,20 @@ export type SchemaModelPartitionedBy = [
  */
 export type SchemaModelExcludeDateFilter = boolean;
 /**
- * Controls auto-injection of the portal partition date columns. `true` drops all of them (`portal_partition_monthly`, `portal_partition_daily`, `portal_partition_hourly`); `false` or omitted keeps all. Provide an array of partition column names (e.g. ["portal_partition_hourly"]) to drop only those while keeping the rest. An array overrides `exclude_framework_artifacts` at the same scope, narrowing its all-partitions exclusion to just the listed columns. Columns you list explicitly in `select` are always kept.
+ * Controls auto-injection of the portal partition date columns. `true` drops all of them (`portal_partition_monthly`, `portal_partition_weekly`, `portal_partition_daily`, `portal_partition_hourly`); `false` or omitted keeps all. Provide an array of partition column names (e.g. ["portal_partition_hourly"]) to drop only those while keeping the rest. An array overrides `exclude_framework_artifacts` at the same scope, narrowing its all-partitions exclusion to just the listed columns. Columns you list explicitly in `select` are always kept.
  */
 export type SchemaModelExcludePortalPartitionColumns =
   | boolean
   | [
       (
         | 'portal_partition_monthly'
+        | 'portal_partition_weekly'
         | 'portal_partition_daily'
         | 'portal_partition_hourly'
       ),
       ...(
         | 'portal_partition_monthly'
+        | 'portal_partition_weekly'
         | 'portal_partition_daily'
         | 'portal_partition_hourly'
       )[],
@@ -520,9 +526,16 @@ export interface SchemaModelTypeStgUnionSources {
   where?: SchemaModelWhere;
 }
 /**
- * Validates schema for model-level meta. Accepts free-form custom keys (e.g. owner, owner_slack, upstream_process, freshness_sla) authored on the model root. The framework reserves two categories of keys: (1) POPULATED-RESERVED keys (metrics, portal_partition_columns, local_tags, case_sensitive, and any key spread from lightdash.table such as label / group_label / sql_filter / required_filters) are written by the framework from structured sibling fields (lightdash, tags) and will silently overwrite a user-authored value of the same name at YAML emit time -- move the value to its canonical sibling field (lightdash.*, tags) instead. Collisions are also surfaced as Warning-severity diagnostics in the Problems tab. No automatic inheritance between models; each model declares its own meta.
+ * Validates schema for model-level meta. Accepts free-form custom keys (e.g. owner, owner_slack, upstream_process, freshness_sla) authored on the model root. The typed key `etl.weight` (`small`, `medium`, or `large`) is an optional ETL size hint. The framework reserves two categories of keys: (1) POPULATED-RESERVED keys (metrics, portal_partition_columns, local_tags, case_sensitive, and any key spread from lightdash.table such as label / group_label / sql_filter / required_filters) are written by the framework from structured sibling fields (lightdash, tags) and will silently overwrite a user-authored value of the same name at YAML emit time -- move the value to its canonical sibling field (lightdash.*, tags) instead. Collisions are also surfaced as Warning-severity diagnostics in the Problems tab. No automatic inheritance between models; each model declares its own meta.
  */
 export interface SchemaModelMeta {
+  /**
+   * ETL hints for this model. `weight` is a scheduling hint (`small`, `medium`, or `large`) and does not change generated SQL. Other keys are allowed and copied through.
+   */
+  etl?: {
+    weight?: SchemaEtlWeight;
+    [k: string]: unknown | undefined;
+  };
   [k: string]: unknown | undefined;
 }
 /**
@@ -725,7 +738,7 @@ export interface SchemaColumnMeta {
 }
 export interface SchemaModelSelectInterval {
   description?: SchemaColumnDescription;
-  interval: 'day' | 'hour' | 'month' | 'year';
+  interval: 'day' | 'hour' | 'month' | 'week' | 'year';
   lightdash?: SchemaColumnLightdash;
   meta?: SchemaColumnMeta;
   model?: SchemaModelRef;
@@ -767,7 +780,7 @@ export interface SchemaModelSelectFragment {
           description?: SchemaColumnDescription;
           exclude_from_group_by?: SchemaColumnExcludeFromGroupBy;
           expr?: SchemaColumnExpr;
-          interval?: 'hour' | 'day' | 'month' | 'year';
+          interval?: 'hour' | 'day' | 'week' | 'month' | 'year';
           lightdash?: SchemaColumnLightdash;
           meta?: SchemaColumnMeta;
           type?: SchemaColumnType;

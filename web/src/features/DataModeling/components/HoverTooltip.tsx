@@ -1,5 +1,6 @@
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
-import React, { useRef } from 'react';
+import type React from 'react';
+import { useRef } from 'react';
 
 interface HoverTooltipProps {
   children: React.ReactNode;

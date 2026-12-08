@@ -5,7 +5,8 @@ import type {
 } from '@shared/schema/types/lightdash.table.schema';
 import type { SchemaModelLightdash } from '@shared/schema/types/model.schema';
 import { Button, Checkbox, InputText, Popover, Tooltip } from '@web/elements';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface LightdashTablePropertiesProps {
   lightdashConfig: SchemaModelLightdash;

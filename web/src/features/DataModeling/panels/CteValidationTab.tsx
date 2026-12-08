@@ -1,5 +1,6 @@
 import { useModelStore } from '@web/stores/useModelStore';
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 
 import { MUTED_CHIP, SECONDARY_HINT, TAB_BODY } from './panelStyles';
 

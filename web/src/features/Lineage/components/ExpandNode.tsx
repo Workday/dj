@@ -1,6 +1,7 @@
 import { Button } from '@web/elements/Button';
 import { Handle, type NodeProps, Position } from '@xyflow/react';
-import React, { memo } from 'react';
+import type React from 'react';
+import { memo } from 'react';
 
 /** Direction for expand node */
 export type ExpandDirection = 'upstream' | 'downstream';

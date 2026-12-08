@@ -7,7 +7,8 @@ import { useApp } from '@web/context/useApp';
 import { useModelStore } from '@web/stores/useModelStore';
 import type { NodeProps } from '@xyflow/react';
 import { Handle, Position } from '@xyflow/react';
-import React, {
+import type React from 'react';
+import {
   useCallback,
   useEffect,
   useLayoutEffect,

@@ -10,7 +10,7 @@ import {
   TableCellsIcon,
 } from '@heroicons/react/24/outline';
 import type { MiniMapNodeProps } from '@xyflow/react';
-import React from 'react';
+import type React from 'react';
 
 // Unified color for all nodes
 const MINIMAP_NODE_COLOR = '#E6E6E6';

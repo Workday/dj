@@ -5,7 +5,8 @@ import { useModelStore } from '@web/stores/useModelStore';
 import { useTutorialStore } from '@web/stores/useTutorialStore';
 import type { NodeProps } from '@xyflow/react';
 import { Handle, Position } from '@xyflow/react';
-import React, { useCallback } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 export const AddJoinButtonNode: React.FC<NodeProps> = () => {

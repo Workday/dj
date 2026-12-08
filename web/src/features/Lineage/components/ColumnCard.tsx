@@ -1,6 +1,7 @@
 import { makeClassName } from '@web';
 import DataTypeBadge from '@web/features/DataModeling/components/DataTypeBadge';
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 
 export interface ColumnCardProps {
   /** Column name */

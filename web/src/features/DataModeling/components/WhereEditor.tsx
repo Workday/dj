@@ -9,7 +9,8 @@ import type { SchemaModelSubquery } from '@shared/schema/types/model.subquery.sc
 import type { RadioOption } from '@web/elements';
 import { Button, InputText, RadioGroup } from '@web/elements';
 import type { CteState } from '@web/stores/useModelStore';
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
 import { type SubqueryCondition, SubqueryEditor } from './SubqueryEditor';
 

@@ -1,5 +1,5 @@
 import { Tooltip } from '@web/elements';
-import React from 'react';
+import type React from 'react';
 
 import { getDisplayDataType, isComplexDataType } from '../types';
 

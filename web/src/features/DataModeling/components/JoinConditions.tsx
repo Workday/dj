@@ -2,7 +2,7 @@ import { PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Button, Tooltip } from '@web/elements';
 import { SelectSingle } from '@web/elements/SelectSingle';
 import type { CteState } from '@web/stores/useModelStore';
-import React from 'react';
+import type React from 'react';
 
 import type { AvailableModel } from '../nodes/SelectNode';
 import type { JoinConditionRow } from '../types';
