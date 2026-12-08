@@ -1,4 +1,6 @@
-# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+# Snyk (https://snyk.io) policy file, applies to the web/package.json project.
+# Snyk reads the policy from each project's directory when running --all-projects,
+# so this file must live in web/ next to web/package.json.
 version: v1.25.0
 ignore:
   SNYK-JS-HIGHLIGHTJS-22744612:
@@ -6,8 +8,8 @@ ignore:
         reason: >-
           No fixed version of highlight.js exists. The ReDoS affects the bash, livescript, scilab,
           stan, csharp and perl grammars. The web UI registers only bash, json, sql and yaml
-          (web/src/elements/CodeBlock.tsx, web/src/elements/DiffView.tsx) and highlights local
-          project text inside a VS Code webview, not untrusted network input. Re-evaluate when
+          (src/elements/CodeBlock.tsx, src/elements/DiffView.tsx) and highlights local project
+          text inside a VS Code webview, not untrusted network input. Re-evaluate when
           react-syntax-highlighter or lowlight moves off highlight.js 10.x.
         expires: '2027-03-08T00:00:00.000Z'
         created: '2026-12-08T00:00:00.000Z'
