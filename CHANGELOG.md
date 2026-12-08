@@ -11,6 +11,10 @@
 
 - **`meta.etl.weight` on sources and models** — optional ETL size hint (`small`, `medium`, or `large`). On sources it sits on the existing `meta.etl` block (schema or table level). On models, `weight` is validated the same way and any other keys under `meta.etl` are kept. Invalid weights fail schema validation. The value is copied into the generated YAML `meta` block and does not change SQL.
 
+### Dependencies
+
+- **Removed unused HTML-parsing packages.** `html-react-parser` and `dompurify` are no longer installed by the extension, which clears the Snyk-reported `domutils` vulnerabilities. No behavior changes.
+
 ## 2.6.1
 
 ### Generated runtime files
