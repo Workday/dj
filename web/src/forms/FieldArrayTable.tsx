@@ -1,7 +1,8 @@
 import { Field, Label } from '@headlessui/react';
 import type { TableProps } from '@web/elements';
 import { Button, Table } from '@web/elements';
-import React, { forwardRef, useMemo } from 'react';
+import type React from 'react';
+import { forwardRef, useMemo } from 'react';
 import type {
   ArrayPath,
   Control,

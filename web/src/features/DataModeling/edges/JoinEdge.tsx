@@ -2,7 +2,7 @@ import { PlusCircleIcon } from '@heroicons/react/24/outline';
 import { Button } from '@web/elements';
 import type { EdgeProps } from '@xyflow/react';
 import { BaseEdge, EdgeLabelRenderer, getBezierPath } from '@xyflow/react';
-import React from 'react';
+import type React from 'react';
 
 interface JoinEdgeData {
   onAddJoin?: () => void;

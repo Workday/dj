@@ -4,7 +4,7 @@ import {
   PopoverPanel,
 } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
-import React from 'react';
+import type React from 'react';
 
 interface PopoverProps {
   trigger: React.ReactNode;

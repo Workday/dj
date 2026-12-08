@@ -1,6 +1,6 @@
 import type { SchemaModelHaving } from '@shared/schema/types/model.schema';
 import type { CteState } from '@web/stores/useModelStore';
-import React from 'react';
+import type React from 'react';
 
 import { WhereEditor } from './WhereEditor';
 

@@ -1,13 +1,8 @@
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import { Button, InputText, RadioGroup, Tooltip } from '@web/elements';
 import { useModelStore } from '@web/stores/useModelStore';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   getSelectedColumns,

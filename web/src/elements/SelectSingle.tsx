@@ -14,7 +14,8 @@ import {
 import { makeClassName } from '@web';
 import { Tooltip } from '@web/elements';
 import { useDebounce } from '@web/hooks';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   type SelectDropdownPlacement,

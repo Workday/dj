@@ -2,7 +2,7 @@ import { makeClassName } from '@web';
 import AddSvg from '@web/assets/icons/add.svg?react';
 // Import all SVG icons - add new imports here when adding new icons
 import CompassSvg from '@web/assets/icons/compass.svg?react';
-import React from 'react';
+import type React from 'react';
 /**
  * Icon registry - maps icon names to their imported SVG components
  * Add new icons here when you add new SVG files

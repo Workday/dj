@@ -13,7 +13,8 @@ import RenamedIcon from '@web/assets/icons/renamed.svg?react';
 import SourceIcon from '@web/assets/icons/source.svg?react';
 import { Tooltip } from '@web/elements/Tooltip';
 import { Handle, type NodeProps, Position } from '@xyflow/react';
-import React, { memo } from 'react';
+import type React from 'react';
+import { memo } from 'react';
 
 /** Badge configuration type */
 interface BadgeConfig {

@@ -2,7 +2,7 @@ import type {
   SchemaLightdashDimension,
   SchemaLightdashMetric,
 } from '@shared/schema/types/model.schema';
-import React from 'react';
+import type React from 'react';
 
 interface ColumnDetailsProps {
   selectItem: Record<string, unknown>;

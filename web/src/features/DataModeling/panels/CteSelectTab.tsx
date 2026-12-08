@@ -19,13 +19,8 @@ import {
   Tooltip,
 } from '@web/elements';
 import { type CteState, useModelStore } from '@web/stores/useModelStore';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { AddColumnBasic } from '../components/AddColumnBasic';

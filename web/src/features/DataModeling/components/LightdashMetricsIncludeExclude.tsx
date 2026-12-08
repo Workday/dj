@@ -1,7 +1,8 @@
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import type { SchemaModelLightdash } from '@shared/schema/types/model.schema';
 import { Button, DialogBox, InputText, Tooltip } from '@web/elements';
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 
 interface LightdashMetricsIncludeExcludeProps {
   type: 'include' | 'exclude';

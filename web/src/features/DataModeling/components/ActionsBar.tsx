@@ -9,7 +9,8 @@ import { mapActionTypeToGuideStep } from '@web/features/Tutorial/config/assistMe
 import { useModelStore } from '@web/stores/useModelStore';
 import { useTutorialStore } from '@web/stores/useTutorialStore';
 import { Panel } from '@xyflow/react';
-import React, { useCallback, useMemo } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { ActionType } from '../types';
 import { HoverTooltip } from './HoverTooltip';

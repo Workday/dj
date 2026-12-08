@@ -13,7 +13,8 @@ import {
 } from '@web/utils/columnHelpers';
 import type { NodeProps } from '@xyflow/react';
 import { Handle, Position } from '@xyflow/react';
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 
 import { ColumnConfigGeneral } from '../components/ColumnConfigGeneral';
 import { ColumnConfigLightdash } from '../components/ColumnConfigLightdash';

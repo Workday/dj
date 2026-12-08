@@ -13,13 +13,8 @@ import { Square3Stack3DIcon } from '@heroicons/react/24/solid';
 import { Button, DialogBox } from '@web/elements';
 import { type CteState, useModelStore } from '@web/stores/useModelStore';
 import { Handle, type NodeProps, Position } from '@xyflow/react';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { HoverTooltip } from '../components/HoverTooltip';

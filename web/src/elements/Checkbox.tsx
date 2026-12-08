@@ -1,7 +1,8 @@
 import { Checkbox as HeadlessCheckbox, Field, Label } from '@headlessui/react';
 import { CheckIcon, MinusIcon } from '@heroicons/react/24/solid';
 import { makeClassName } from '@web';
-import React, { useEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 
 interface CheckboxProps {
   checked: boolean;
